@@ -1,0 +1,51 @@
+.funiro {
+  margin: 67px 0 50px;
+}
+
+.header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--color-gray-2);
+  font-size: var(--fs-text-20);
+  font-weight: var(--fw-semibold);
+  line-height: 1.5;
+}
+
+.title {
+  color: var(--color-gray-1);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: 1.5;
+}
+
+/* Tablet */
+
+@media screen and (max-width: 1023px) {
+  .eyebrow {
+    font-size: var(--fs-text-18);
+  }
+
+  .title {
+    font-size: var(--fs-h5);
+  }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 600px) {
+  .funiro {
+    margin: 48px 0 40px;
+  }
+
+  .eyebrow {
+    font-size: var(--fs-text-16);
+  }
+
+  .title {
+    font-size: var(--fs-text-24);
+  }
+}
