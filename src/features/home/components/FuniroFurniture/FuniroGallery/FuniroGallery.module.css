@@ -1,0 +1,133 @@
+.viewport {
+  overflow: hidden;
+}
+
+.gallery {
+  position: relative;
+  left: 50%;
+  translate: calc(-50% - 17.5 / 1799 * 100%) 0;
+
+  width: min(1799px, 125vw);
+  aspect-ratio: 1799 / 721;
+  list-style: none;
+}
+
+.photo {
+  position: absolute;
+  left: calc(var(--x) / 1799 * 100%);
+  top: calc(var(--y) / 721 * 100%);
+  width: calc(var(--w) / 1799 * 100%);
+  height: calc(var(--h) / 721 * 100%);
+}
+
+.image {
+  object-fit: cover;
+}
+
+
+.shelf {
+  --x: 0;
+  --y: 0;
+  --w: 274;
+  --h: 382;
+}
+
+.desk {
+  --x: 290;
+  --y: 70;
+  --w: 451;
+  --h: 312;
+}
+
+.chair {
+  --x: 0;
+  --y: 398;
+  --w: 381;
+  --h: 323;
+}
+
+.stools {
+  --x: 397;
+  --y: 398;
+  --w: 344;
+  --h: 242;
+}
+
+/* Center */
+
+.dining {
+  --x: 757;
+  --y: 155;
+  --w: 295;
+  --h: 392;
+}
+
+/* Right group */
+
+.bedroom {
+  --x: 1068;
+  --y: 97;
+  --w: 290;
+  --h: 348;
+}
+
+.table {
+  --x: 1374;
+  --y: 12;
+  --w: 425;
+  --h: 433;
+}
+
+.frame {
+  --x: 1068;
+  --y: 461;
+  --w: 178;
+  --h: 242;
+}
+
+.kitchen {
+  --x: 1262;
+  --y: 461;
+  --w: 258;
+  --h: 196;
+}
+
+
+@media screen and (min-width: 1200px) {
+  .viewport {
+    margin-top: -30px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .viewport {
+    margin-top: 24px;
+    padding: 0 16px;
+  }
+
+  .gallery {
+    left: 0;
+    translate: none;
+    width: auto;
+    aspect-ratio: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 160px;
+    grid-auto-flow: dense;
+    gap: 8px;
+  }
+
+  .photo {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+  }
+
+  .dining,
+  .table {
+    grid-row: span 2;
+  }
+}
