@@ -1,6 +1,8 @@
 import styles from "./ProductCard.module.css";
 import type { Product } from "../../types/product";
+import type { ListedProduct } from "../../utils/repeatProducts";
 import Image from "next/image";
+import Link from "next/link";
 import { getDiscountedPrice } from "../../utils/getDiscountedPrice";
 import { formatPrice } from "@/src/utils/formatPrice";
 import ProductCardOverlay from "./ProductCardOverlay/ProductCardOverlay";
@@ -8,7 +10,7 @@ import ProductCardOverlay from "./ProductCardOverlay/ProductCardOverlay";
 const MIN_VISIBLE_DISCOUNT = 9;
 
 type ProductCardProps = {
-  product: Product;
+  product: Product | ListedProduct;
 };
 
 export default function ProductCard({ product }: ProductCardProps) {
@@ -23,7 +25,11 @@ export default function ProductCard({ product }: ProductCardProps) {
         height={301}
       />
       <div>
-        <h3>{product.title}</h3>
+        <h3>
+          <Link href={`/shop/${"listingId" in product ? product.listingId : product.id}`} className={styles.link}>
+            {product.title}
+          </Link>
+        </h3>
         <p>{product.description}</p>
         <div className={styles.prices}>
           {hasDiscount ? (

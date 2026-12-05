@@ -7,6 +7,8 @@ export type Product = {
   discountPercentage: number;
   thumbnail: string;
   tags: string[];
+  images: string[];
+  rating: number;
 };
 
 export type ProductsResponse = {
@@ -19,3 +21,10 @@ export type ProductsResponse = {
 export type SortOption = "default" | "price-asc" | "price-desc";
 
 export type ProductView = "grid" | "list";
+
+export type ProductSizes = "L" | "XL" | "XS";
+
+export type ProductColor = {
+  name: string;
+  hex: string;
+};

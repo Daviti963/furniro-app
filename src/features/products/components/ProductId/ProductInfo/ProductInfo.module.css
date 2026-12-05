@@ -1,0 +1,15 @@
+.productInfo>div:nth-child(1) {
+  display: flex;
+  flex-direction: column;
+  max-width: 424px;
+  width: 100%;
+}
+
+.productInfo>div:nth-child(1) h3 {
+    color: var(--color-dark-black);
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-regular);
+}
+
+.productInfo>div:nth-child(1) span {
+}

@@ -12,6 +12,7 @@ type ProductSectionProps = {
   basePath: string;
   loadMoreCount: number;
   className?: string;
+  excludeId?: number;
 };
 
 export default async function ProductSection({
@@ -20,11 +21,15 @@ export default async function ProductSection({
   limit,
   basePath,
   loadMoreCount,
+  excludeId,
 }: ProductSectionProps) {
   const products = await getProductsByCategory("furniture");
   const repeatProduct = repeatProducts(products, PRODUCTS_TOTAL);
-  const limitProducts = repeatProduct.slice(0, limit);
-  const hasMore = limit < repeatProduct.length;
+   const filteredProducts = repeatProduct.filter(
+    (product) => product.id !== excludeId,
+  );
+  const limitProducts = filteredProducts.slice(0, limit);
+  const hasMore = limit < filteredProducts.length;
   const showMoreLimit = limit + loadMoreCount;
   const showLessLimit = Math.max(limit - loadMoreCount, loadMoreCount);
   return (
