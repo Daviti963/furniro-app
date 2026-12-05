@@ -11,6 +11,28 @@
   opacity: 1;
 }
 
+/* Stretched link: the title link covers the whole card, so a click anywhere opens the product */
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.productCard:has(.link:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .productCard > img {
   background-color: #ffffff7c;
   object-fit: contain;

@@ -1,0 +1,50 @@
+.sizeButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.title {
+  color: var(--color-gray-5);
+  font-size: var(--fs-text-14);
+}
+
+.button {
+  border: none;
+  width: 30px;
+  height: 30px;
+}
+
+.sizeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-dark-black);
+  font-size: var(--fs-text-13);
+  background-color: var(--color-secondary);
+  border-radius: 5px;
+}
+
+.sizeButton.active {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* colorButton */
+
+.colorButton {
+  border-radius: 50%;
+}
+
+.colorButton.active {
+  transform: scale(105%);
+}
+
+.button.active {
+  background-color: var(--color-primary);
+}
