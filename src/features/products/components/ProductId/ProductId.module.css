@@ -6,13 +6,96 @@
   padding: 32px 0;
 }
 
+.breadCrumb li a {
+  color: var(--color-gray-5);
+}
+
+.breadCrumb span[aria-current="page"] {
+  color: var(--color-dark-black);
+}
+
+/* ლინკები არ იკუმშება, გრძელი სახელი კი "..."-ით იჭრება */
+.breadCrumb li {
+  flex-shrink: 0;
+}
+
+.breadCrumb li:last-child {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.breadCrumb li:last-child span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .productInfo {
   margin: 32px 0 67px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 40px;
 }
 
 .productSection {
   margin-bottom: 105px;
+}
+
+/* Laptop */
+
+
+
+@media screen and (max-width: 1200px) {
+  .productInfo {
+    gap: 32px;
+  }
+}
+
+@media screen and (max-width: 1160px) {
+  .productInfo {
+    justify-content: center;
+    gap: 56px;
+  }
+}
+
+/* Tablet */
+
+@media screen and (max-width: 1023px) {
+  .breadCrumb {
+    padding: 24px 0;
+  }
+
+  .productInfo {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 32px 0 56px;
+  }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 600px) {
+  .breadCrumb {
+    padding: 18px 0;
+  }
+
+  .breadCrumb ol {
+    font-size: var(--fs-text-14);
+  }
+
+  .productInfo {
+    gap: 28px;
+    margin: 24px 0 40px;
+  }
+}
+
+@media screen and (max-width: 468px) {
+  .breadCrumb {
+    padding: 14px 0;
+  }
+
+  .breadCrumb ol {
+    font-size: var(--fs-text-13);
+  }
 }

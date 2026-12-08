@@ -7,8 +7,27 @@ export type Product = {
   discountPercentage: number;
   thumbnail: string;
   tags: string[];
-  images: string[];
   rating: number;
+  images: string[];
+  weight: number;
+  dimensions: ProductDimensions;
+  warrantyInformation: string;
+  shippingInformation: string;
+  reviews: ProductReview[];
+};
+
+export type ProductDimensions = {
+  width: number;
+  height: number;
+  depth: number;
+};
+
+export type ProductReview = {
+  rating: number;
+  comment: string;
+  date: string;
+  reviewerName: string;
+  reviewerEmail: string;
 };
 
 export type ProductsResponse = {
@@ -18,13 +37,15 @@ export type ProductsResponse = {
   limit: number;
 };
 
-export type SortOption = "default" | "price-asc" | "price-desc";
-
-export type ProductView = "grid" | "list";
-
-export type ProductSizes = "L" | "XL" | "XS";
-
 export type ProductColor = {
   name: string;
   hex: string;
 };
+
+export type SortOption = "default" | "price-asc" | "price-desc";
+
+export type ProductView = "grid" | "list";
+
+export type ProductSizeValue = "L" | "XL" | "XS";
+
+export type ProductTab = "description" | "additional" | "reviews";

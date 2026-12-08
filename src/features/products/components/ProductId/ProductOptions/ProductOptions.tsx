@@ -3,14 +3,14 @@ import styles from "./ProductOptions.module.css";
 import type { ProductSizes } from "../../../types/product";
 import { SIZES, COLORS } from "../../../constants/constants";
 import { useState } from "react";
+const MIN_QUANTITY = 1;
 
 export default function ProductOptions() {
   const [productSize, setProductSize] = useState<ProductSizes>(SIZES[0].value);
   const [productColor, setProductColor] = useState(COLORS[0].name);
-
+  const [quantity, setQuantity] = useState<number>(MIN_QUANTITY);
   return (
     <div className={styles.productOptions}>
-
       <div className={styles.sizeButtons}>
         <span className={styles.title}>Size</span>
         <div className={styles.div}>
@@ -50,6 +50,27 @@ export default function ProductOptions() {
             );
           })}
         </div>
+      </div>
+
+      <div className={styles.quantityButtons}>
+        <button
+          onClick={() =>
+            setQuantity((prev) => Math.max(prev - 1, MIN_QUANTITY))
+          }
+          disabled={quantity <= MIN_QUANTITY}
+          aria-label="Decrease quantity"
+          type="button"
+        >
+          -
+        </button>
+        <span>{quantity}</span>
+        <button
+          onClick={() => setQuantity((prev) => prev + 1)}
+          aria-label="Increase quantity"
+          type="button"
+        >
+          +
+        </button>
       </div>
     </div>
   );

@@ -18,6 +18,10 @@ export default function Header() {
     const onHandleClick = (): void => {
         setIsOpen(prev => !prev);
     }
+
+    const onCloseMenu = (): void => {
+        setIsOpen(false);
+    }
     return (
         <header className={`${styles.header} ${isOpen ? styles.active : ''}`}>
             <Container>
@@ -25,7 +29,7 @@ export default function Header() {
                     <Logo />
 
                     <div className={`${styles.menuWrapper} ${isOpen ? styles.active : ''}`}>
-                        <Navbar className={styles.navBar} onClose={onHandleClick}/>
+                        <Navbar className={styles.navBar} onClose={onCloseMenu}/>
 
                         <div className={styles.iconWrapper}>
                             <UserIcon className={styles.icon} />

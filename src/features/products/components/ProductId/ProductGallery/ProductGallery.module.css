@@ -1,6 +1,8 @@
 .wrapper {
   display: flex;
   gap: 28px;
+  flex: 0 1 527px;
+  min-width: 0;
 }
 
 .buttons {
@@ -11,6 +13,7 @@
 }
 
 .buttons > button {
+  flex-shrink: 0;
   background-color: var(--color-secondary);
   border-radius: 10px;
 }
@@ -20,7 +23,54 @@
 }
 
 .wrapper > img {
+  flex: 1;
+  min-width: 0;
+  max-width: 423px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 423 / 500;
   background-color: var(--color-secondary);
   border-radius: 10px;
   object-fit: contain;
+}
+
+/* Laptop */
+@media screen and (max-width: 1160px) {
+  .wrapper {
+    flex-basis: 423px;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .buttons {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+/* Tablet */
+
+@media screen and (max-width: 1023px) {
+  .wrapper {
+    flex-basis: auto;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column-reverse;
+  }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 600px) {
+  .buttons > button img {
+    width: 60px;
+    height: 64px;
+  }
+
+  .wrapper > img {
+    flex: none;
+  }
 }
