@@ -1,0 +1,131 @@
+.productTabs {
+  border-top: 1px solid #d9d9d9;
+  border-bottom: 1px solid #d9d9d9;
+
+  padding: 48px 0 62px;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 37px;
+}
+
+/* buttons */
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 52px;
+  text-align: center;
+}
+
+.button {
+  background-color: transparent;
+  color: var(--color-gray-5);
+  font-size: var(--fs-text-22);
+  font-weight: var(--fw-medium);
+  font-family: var(--font-main);
+  transition: all 0.2s;
+}
+
+.button:not(.active) {
+  transition: all 0.2s;
+}
+
+.button:not(.active):hover {
+  opacity: 0.3;
+}
+
+.button.active {
+  transition: all 0.2s;
+  color: var(--color-dark-black);
+}
+
+/* description */
+
+.buttonsContent {
+  color: var(--color-gray-5);
+  text-align: center;
+}
+
+/* additional information */
+
+.additional {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 48px;
+  row-gap: 12px;
+}
+
+.additional dt {
+  color: var(--color-gray-2);
+
+  font-weight: var(--fw-medium);
+}
+
+.additional dd {
+  margin: 0;
+}
+
+/* images */
+
+.images {
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 29px;
+}
+
+.images img {
+  background-color: var(--color-secondary);
+  border-radius: 10px;
+  object-fit: contain;
+  width: calc((100% - 3 * 29) / 2);
+}
+
+@media screen and (max-width: 1281px) {
+  .images {
+    justify-content: center;
+  }
+  .images img {
+    width: 70%;
+  }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 768px) {
+  .buttons {
+    gap: 32px;
+  }
+  .button {
+    font-size: var(--fs-text-20);
+  }
+  .buttonsContent {
+    font-size: var(--fs-text-14);
+  }
+}
+
+@media screen and (max-width: 468px) {
+  .buttons {
+    flex-wrap: wrap;
+    column-gap: 20px;
+    row-gap: 12px;
+  }
+  .button {
+    font-size: var(--fs-text-18);
+  }
+  .additional {
+    column-gap: 24px;
+    row-gap: 10px;
+  }
+
+  .images img {
+    max-height: 248px;
+    height: 100%;
+  }
+}

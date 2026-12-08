@@ -8,6 +8,7 @@ import ProductGallery from "./ProductGallery/ProductGallery";
 import ProductInfo from "./ProductInfo/ProductInfo";
 import ProductSection from "../ProductSection/ProductSection";
 import { parseLimit } from "../../utils/parseLimit";
+import ProductTabs from "./ProductTabs/ProductTabs";
 const RELATED_PRODUCTS_LIMIT = 4;
 
 type ProductInfoProps = Pick<
@@ -41,15 +42,16 @@ export default async function ProductId({
           <ProductGallery images={product.images} title={product.title} />
           <ProductInfo product={product} />
         </div>
-        <ProductSection
-          className={styles.productSection}
-          title="Related Products"
-          limit={currentLimit}
-          basePath={`/shop/${id}`}
-          loadMoreCount={RELATED_PRODUCTS_LIMIT}
-          excludeId={product.id}
-        />
       </Container>
+      <ProductTabs product={product}/>
+      <ProductSection
+        className={styles.productSection}
+        title="Related Products"
+        limit={currentLimit}
+        basePath={`/shop/${id}`}
+        loadMoreCount={RELATED_PRODUCTS_LIMIT}
+        excludeId={product.id}
+      />
     </div>
   );
 }

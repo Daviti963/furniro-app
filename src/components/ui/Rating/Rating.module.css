@@ -1,0 +1,15 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 15px 0 18px;
+}
+
+
+/* Tablet */
+
+@media screen and (max-width: 1023px) {
+  .rating {
+    justify-content: center;
+  }
+}
