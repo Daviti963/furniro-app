@@ -1,0 +1,17 @@
+.list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 42px;
+  padding: 0 30px;
+  overflow-y: auto;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 468px) {
+  .list {
+    padding: 0 20px;
+  }
+}

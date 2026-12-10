@@ -86,7 +86,7 @@ export default function ProductTabs({ product }: ProductTabsProps) {
               (product.reviews.length === 0 ? (
                 <p>No reviews yet.</p>
               ) : (
-                <ul>
+                <ul className={styles.reviews}>
                   {product.reviews.map((review) => (
                     <li key={`${review.reviewerEmail}-${review.date}`}>
                       <Rating value={review.rating} />

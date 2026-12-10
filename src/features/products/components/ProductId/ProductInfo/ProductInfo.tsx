@@ -14,10 +14,10 @@ export default function ProductInfo({ product }: ProductInfoProps) {
       <div>
         <h3>{product.title}</h3>
         <span>{formatPrice(product.price)}</span>
-        <Rating value={product.rating}/>
+        <Rating value={product.rating} />
         <p>{product.description}</p>
       </div>
-      <ProductOptions />
+      <ProductOptions product={product} />
     </div>
   );
 }
