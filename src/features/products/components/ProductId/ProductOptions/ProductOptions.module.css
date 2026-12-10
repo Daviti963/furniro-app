@@ -52,8 +52,16 @@
   background-color: var(--color-primary);
 }
 
-.quantityButtons {
+/* quantity & cart button */
+
+.buttons {
   margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.quantityButtons {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -75,7 +83,21 @@
   font-family: var(--font-main);
 }
 
+.cartButton {
+  padding: 17px 48px;
+}
+
 /* Mobile */
+
+@media screen and (max-width: 1023px) {
+  .buttons {
+    flex-direction: column;
+  }
+
+  .div {
+    justify-content: center;
+  }
+}
 
 @media screen and (max-width: 600px) {
   .div {

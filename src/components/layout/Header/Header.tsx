@@ -7,8 +7,7 @@ import Navbar from '../Navbar/Navbar';
 import UserIcon from '../../ui/Icons/UserIcon';
 import SearchIcon from '../../ui/Icons/SearchIcon';
 import HeartIcon from '../../ui/Icons/HeartIcon';
-import CartIcon from '../../ui/Icons/CartIcon';
-
+import CartMenu from '@/src/features/cart/components/CartMenu/CartMenu';
 import { useState } from 'react';
 
 export default function Header() {
@@ -35,7 +34,7 @@ export default function Header() {
                             <UserIcon className={styles.icon} />
                             <SearchIcon className={styles.icon} />
                             <HeartIcon className={styles.icon} />
-                            <CartIcon className={styles.icon} />
+                            <CartMenu />
                         </div>
                     </div>
 

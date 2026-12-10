@@ -87,6 +87,20 @@
   width: calc((100% - 3 * 29) / 2);
 }
 
+/* reviews */
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reviews > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 @media screen and (max-width: 1281px) {
   .images {
     justify-content: center;

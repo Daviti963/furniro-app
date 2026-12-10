@@ -47,6 +47,10 @@
     text-align: center;
   }
 
+  .productInfo > div {
+    align-items: center;
+  }
+
   .productInfo > div:nth-child(1) h3 {
     font-size: var(--fs-h5);
   }

@@ -1,14 +1,43 @@
 "use client";
 import styles from "./ProductOptions.module.css";
-import type { ProductSizes } from "../../../types/product";
 import { SIZES, COLORS } from "../../../constants/constants";
 import { useState } from "react";
+import Button from "@/src/components/ui/Button/Buttons";
+import type { Product } from "../../../types/product";
+import { useCartStore } from "@/src/features/cart/store/cartStore";
+import type { CartItem } from "@/src/features/cart/types/cart";
 const MIN_QUANTITY = 1;
+const CART_BUTTON_VALUE = "Add To Cart";
 
-export default function ProductOptions() {
-  const [productSize, setProductSize] = useState<ProductSizes>(SIZES[0].value);
+type ProductOptionsPros = {
+  product: Product;
+};
+
+export default function ProductOptions({ product }: ProductOptionsPros) {
+  const [productSize, setProductSize] = useState<
+    (typeof SIZES)[number]["value"]
+  >(SIZES[0].value);
   const [productColor, setProductColor] = useState(COLORS[0].name);
   const [quantity, setQuantity] = useState<number>(MIN_QUANTITY);
+  const addItem = useCartStore((state) => state.addItem);
+
+  const onHandleToCart = (): void => {
+    const cartProduct: CartItem = {
+      id: `${product.id}-${productSize}-${productColor}`,
+      productId: product.id,
+      title: product.title,
+      price: product.price,
+      thumbnail: product.thumbnail,
+      size: productSize,
+      color: productColor,
+      quantity: quantity,
+    };
+
+    addItem(cartProduct);
+
+    console.log(useCartStore.getState().items);
+  };
+
   return (
     <div className={styles.productOptions}>
       <div className={styles.sizeButtons}>
@@ -52,25 +81,32 @@ export default function ProductOptions() {
         </div>
       </div>
 
-      <div className={styles.quantityButtons}>
-        <button
-          onClick={() =>
-            setQuantity((prev) => Math.max(prev - 1, MIN_QUANTITY))
-          }
-          disabled={quantity <= MIN_QUANTITY}
-          aria-label="Decrease quantity"
-          type="button"
-        >
-          -
-        </button>
-        <span>{quantity}</span>
-        <button
-          onClick={() => setQuantity((prev) => prev + 1)}
-          aria-label="Increase quantity"
-          type="button"
-        >
-          +
-        </button>
+      <div className={styles.buttons}>
+        <div className={styles.quantityButtons}>
+          <button
+            onClick={() =>
+              setQuantity((prev) => Math.max(prev - 1, MIN_QUANTITY))
+            }
+            disabled={quantity <= MIN_QUANTITY}
+            aria-label="Decrease quantity"
+            type="button"
+          >
+            -
+          </button>
+          <span>{quantity}</span>
+          <button
+            onClick={() => setQuantity((prev) => prev + 1)}
+            aria-label="Increase quantity"
+            type="button"
+          >
+            +
+          </button>
+        </div>
+        <Button
+          value={CART_BUTTON_VALUE}
+          className={styles.cartButton}
+          onHandleCart={onHandleToCart}
+        />
       </div>
     </div>
   );
