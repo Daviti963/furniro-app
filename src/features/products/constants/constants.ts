@@ -1,6 +1,5 @@
 import type {
   SortOption,
-  ProductSizes,
   ProductColor,
   ProductTab,
 } from "../types/product";
@@ -13,7 +12,7 @@ export const SORT_OPTION: { value: SortOption; label: string }[] = [
 
 export const PRODUCTS_TOTAL = 48;
 
-export const SIZES: { id: number; value: ProductSizes }[] = [
+export const SIZES: { id: number; value: "L" | "XL" | "XS" }[] = [
   { id: 1, value: "L" },
   { id: 2, value: "XL" },
   { id: 3, value: "XS" },
