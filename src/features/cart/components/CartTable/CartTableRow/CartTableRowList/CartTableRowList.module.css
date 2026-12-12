@@ -1,0 +1,139 @@
+/* სვეტები იგივეა, რაც CartTable-ის სათაურში */
+.list {
+  display: grid;
+  grid-template-columns: 108px 1.3fr 1.3fr 0.8fr 1.2fr 40px;
+  align-items: center;
+  column-gap: 24px;
+  padding: 0 20px;
+}
+
+.image {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  background-color: var(--color-secondary);
+  border-radius: 10px;
+}
+
+.title,
+.price {
+  min-width: 0;
+  color: var(--color-gray-3);
+  font-size: var(--fs-text-16);
+  font-weight: var(--fw-regular);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.quantity {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-gray-3);
+  border-radius: 5px;
+  background-color: transparent;
+  color: var(--color-dark-black);
+  font-family: var(--font-main);
+  font-size: var(--fs-text-16);
+  text-align: center;
+  outline: none;
+  transition: all 0.2s;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.quantity:focus {
+  border-color: var(--color-primary);
+}
+
+/* ისრების (spinner) დამალვა Chrome / Safari-ში */
+.quantity::-webkit-outer-spin-button,
+.quantity::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.subtotal {
+  color: var(--color-dark-black);
+  font-size: var(--fs-text-16);
+  font-weight: var(--fw-regular);
+}
+
+.removeButton {
+  display: flex;
+  justify-self: center;
+  background-color: transparent;
+  transition: all 0.2s;
+}
+
+.removeButton:hover {
+  opacity: 0.6;
+}
+
+/* Tablet */
+
+@media screen and (max-width: 1023px) {
+  .list {
+    grid-template-columns: 80px 1.3fr 1.2fr 0.8fr 1.2fr 32px;
+    column-gap: 16px;
+    padding: 0 16px;
+  }
+
+  .image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .title,
+  .price,
+  .subtotal {
+    font-size: var(--fs-text-14);
+  }
+}
+
+/* Mobile: სათაურები დამალულია, მწკრივი ბარათად იქცევა */
+
+@media screen and (max-width: 768px) {
+  .list {
+    grid-template-columns: 90px 1fr auto;
+    grid-template-areas:
+      "image title    remove"
+      "image price    price"
+      "image quantity subtotal";
+    column-gap: 16px;
+    row-gap: 6px;
+    padding: 16px;
+    border-radius: 10px;
+    background-color: var(--bg-light-gold-2);
+  }
+
+  .image {
+    grid-area: image;
+    width: 90px;
+    height: 90px;
+  }
+
+  .title {
+    grid-area: title;
+    color: var(--color-dark-black);
+  }
+
+  .price {
+    grid-area: price;
+  }
+
+  .quantity {
+    grid-area: quantity;
+  }
+
+  .subtotal {
+    grid-area: subtotal;
+    justify-self: end;
+    color: var(--color-primary);
+    font-weight: var(--fw-medium);
+  }
+
+  .removeButton {
+    grid-area: remove;
+  }
+}

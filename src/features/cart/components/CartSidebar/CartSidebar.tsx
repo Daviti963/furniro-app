@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { useCartStore } from "../../store/cartStore";
 import { formatPrice } from "@/src/utils/formatPrice";
 import SidebarGrid from "./SidebarGrid/SidebarGrid";
+import { getSubtotal } from "../../utils/getSubtotal";
 
 type CartSidebarProps = {
   id: string;
@@ -19,11 +20,6 @@ const FOOTER_LINKS = [
 
 export default function CartSidebar({ id, isOpen, onClose }: CartSidebarProps) {
   const items = useCartStore((state) => state.items);
-
-  const subtotal = items.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0,
-  );
 
   useEffect(() => {
     if (!isOpen) return;
@@ -83,7 +79,9 @@ export default function CartSidebar({ id, isOpen, onClose }: CartSidebarProps) {
 
         <div className={styles.subtotal}>
           <span>Subtotal</span>
-          <span className={styles.subtotalPrice}>{formatPrice(subtotal)}</span>
+          <span className={styles.subtotalPrice}>
+            {formatPrice(getSubtotal(items))}
+          </span>
         </div>
 
         <div className={styles.footer}>
