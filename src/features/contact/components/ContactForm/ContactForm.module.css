@@ -1,0 +1,71 @@
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: 100%;
+  max-width: 635px;
+}
+
+.submit {
+  align-self: flex-start;
+  width: 237px;
+  height: 55px;
+  margin-top: 13px;
+  border: 1px solid var(--color-primary);
+  border-radius: 5px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-main);
+  font-size: var(--fs-text-16);
+  transition: all 0.2s;
+}
+
+.submit:hover:not(:disabled) {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* role="status" ყოველთვის DOM-შია, რომ screen reader-მა ცვლილება წაიკითხოს */
+.success:empty {
+  display: none;
+}
+
+.success {
+  margin-top: -16px;
+  color: var(--color-green-accent);
+  font-size: var(--fs-text-16);
+  font-weight: var(--fw-medium);
+}
+
+/* Tablet */
+
+@media screen and (max-width: 1023px) {
+  .contactForm {
+    max-width: none;
+    gap: 28px;
+  }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 468px) {
+  .contactForm {
+    gap: 20px;
+  }
+
+  .submit {
+    width: 100%;
+    height: 50px;
+    margin-top: 8px;
+  }
+
+  .success {
+    margin-top: -8px;
+    font-size: var(--fs-text-14);
+  }
+}
