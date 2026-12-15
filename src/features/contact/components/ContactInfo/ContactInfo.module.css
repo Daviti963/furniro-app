@@ -1,0 +1,83 @@
+.contactInfo {
+  width: 100%;
+  max-width: 393px;
+  padding: 0 0 0 52px;
+  font-style: normal;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.icon {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  padding-top: 4px;
+  color: var(--color-dark-black);
+}
+
+.title {
+  margin-bottom: 4px;
+  color: var(--color-dark-black);
+  font-size: var(--fs-text-24);
+  font-weight: var(--fw-medium);
+}
+
+.text {
+  max-width: 212px;
+  color: var(--color-dark-black);
+  font-size: var(--fs-text-16);
+  line-height: 1.5;
+}
+
+/* Tablet: 3 ბლოკი ერთ რიგად, ფორმის ზემოთ */
+
+@media screen and (max-width: 1023px) {
+  .contactInfo {
+    max-width: none;
+    padding: 0;
+  }
+
+  .list {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .item {
+    flex: 1;
+    gap: 16px;
+  }
+
+  .title {
+    font-size: var(--fs-text-20);
+  }
+
+  .text {
+    max-width: none;
+    font-size: var(--fs-text-14);
+  }
+}
+
+/* Mobile: ერთმანეთის ქვეშ */
+
+@media screen and (max-width: 600px) {
+  .list {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .title {
+    font-size: var(--fs-text-18);
+  }
+}
