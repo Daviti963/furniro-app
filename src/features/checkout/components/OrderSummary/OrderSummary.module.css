@@ -1,0 +1,251 @@
+.orderSummary {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 533px;
+  margin-top: 46px;
+  color: var(--color-dark-black);
+}
+
+/* products & totals */
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.heading {
+  font-size: var(--fs-text-24);
+  font-weight: var(--fw-medium);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 220px;
+  padding-right: 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) var(--color-secondary);
+}
+
+.itemName {
+  min-width: 0;
+  color: var(--color-gray-5);
+  font-size: var(--fs-text-16);
+}
+
+.itemQuantity {
+  color: var(--color-dark-black);
+  font-size: var(--fs-text-13);
+  font-weight: var(--fw-medium);
+}
+
+.label {
+  font-size: var(--fs-text-16);
+}
+
+.value {
+  flex-shrink: 0;
+  font-size: var(--fs-text-16);
+  font-weight: 300;
+}
+
+.total {
+  color: var(--color-primary);
+  font-size: var(--fs-text-24);
+  font-weight: var(--fw-bold);
+}
+
+.empty {
+  color: var(--color-gray-5);
+  font-size: var(--fs-text-16);
+}
+
+.empty a {
+  color: var(--color-primary);
+  font-weight: var(--fw-medium);
+}
+
+/* payment */
+
+.payment {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 0;
+  border: none;
+}
+
+.method {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: fit-content;
+  color: var(--color-gray-5);
+  font-size: var(--fs-text-16);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.radioLabel:hover {
+  color: var(--color-dark-black);
+}
+
+.checked {
+  color: var(--color-dark-black);
+}
+
+.radio {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid var(--color-gray-5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.radio:checked {
+  border-color: var(--color-dark-black);
+  background-color: var(--color-dark-black);
+}
+
+.radio:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.description {
+  color: var(--color-gray-5);
+  font-size: var(--fs-text-16);
+  font-weight: 300;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+.error {
+  color: var(--bg-red-accent);
+  font-size: var(--fs-text-14);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* privacy & button */
+
+.privacy {
+  margin-top: 22px;
+  font-size: var(--fs-text-16);
+  font-weight: 300;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+.privacy strong {
+  font-weight: var(--fw-semibold);
+}
+
+.placeOrder {
+  align-self: center;
+  width: 100%;
+  max-width: 318px;
+  height: 64px;
+  margin-top: 39px;
+  border: 1px solid var(--color-dark-black);
+  border-radius: 15px;
+  background-color: transparent;
+  color: var(--color-dark-black);
+  font-family: var(--font-main);
+  font-size: var(--fs-text-20);
+  transition: all 0.2s;
+}
+
+.placeOrder:hover:not(:disabled) {
+  background-color: var(--color-dark-black);
+  color: var(--color-white);
+}
+
+.placeOrder:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Tablet */
+
+@media screen and (max-width: 1023px) {
+  .orderSummary {
+    max-width: none;
+    margin-top: 0;
+  }
+
+  .heading {
+    font-size: var(--fs-text-20);
+  }
+
+  .total {
+    font-size: var(--fs-text-20);
+  }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 468px) {
+  .totals {
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .heading {
+    font-size: var(--fs-text-18);
+  }
+
+  .itemName,
+  .label,
+  .value,
+  .description,
+  .privacy,
+  .radioLabel {
+    font-size: var(--fs-text-14);
+  }
+
+  .total {
+    font-size: var(--fs-text-18);
+  }
+
+  .placeOrder {
+    max-width: none;
+    height: 54px;
+    margin-top: 28px;
+    font-size: var(--fs-text-18);
+  }
+}

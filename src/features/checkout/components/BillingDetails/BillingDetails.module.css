@@ -1,0 +1,82 @@
+.billingDetails {
+  width: 100%;
+  max-width: 453px;
+}
+
+.title {
+  margin-bottom: 36px;
+  color: var(--color-dark-black);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.nameRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 31px;
+}
+
+/* დიზაინში Additional information დანარჩენებზე ცოტა დაბლაა */
+.additional {
+  margin-top: 6px;
+}
+
+/* Tablet: Billing მთელ სიგანეს იკავებს */
+
+@media screen and (max-width: 1023px) {
+  .billingDetails {
+    max-width: none;
+  }
+
+  .title {
+    margin-bottom: 28px;
+    font-size: var(--fs-h5);
+  }
+
+  .fields {
+    gap: 28px;
+  }
+
+  .nameRow {
+    gap: 24px;
+  }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 600px) {
+  .title {
+    margin-bottom: 24px;
+    font-size: var(--fs-h6);
+  }
+
+  .fields {
+    gap: 24px;
+  }
+}
+
+@media screen and (max-width: 468px) {
+  .title {
+    font-size: var(--fs-text-24);
+  }
+
+  .fields {
+    gap: 20px;
+  }
+
+  /* სახელი და გვარი ერთმანეთის ქვეშ */
+  .nameRow {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .additional {
+    margin-top: 0;
+  }
+}
