@@ -1,5 +1,5 @@
 "use client";
-import styles from './ShowSelect.module.css';
+import styles from "./ShowSelect.module.css";
 import { SHOW_OPTIONS } from "../../../constants/constants";
 import Select from "@/src/components/ui/Select/Select";
 import { useUpdateSearchParam } from "@/src/hook/useUpdateSearchParam";
@@ -23,7 +23,7 @@ export default function ShowSelect({ value }: ShowSelectProps) {
       label="Show"
       value={String(value)}
       options={options}
-      onChange={(newValue) => updateSearchParam("show", newValue)}
+      onChange={(e) => updateSearchParam("show", e.target.value)}
     />
   );
 }

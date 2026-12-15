@@ -19,7 +19,7 @@ export default function SortSelect({ value }: SortSelectProps) {
       label="Sort by"
       value={value}
       options={SORT_OPTION}
-      onChange={(newValue) => updateSearchParam("sort", newValue)}
+      onChange={(e) => updateSearchParam("sort", e.target.value)}
     />
   );
 }
