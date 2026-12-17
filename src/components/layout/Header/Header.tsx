@@ -4,9 +4,7 @@ import Logo from '../../ui/Logo/Logo';
 import Container from '../../ui/Container/Container';
 import Navbar from '../Navbar/Navbar';
 
-import UserIcon from '../../ui/Icons/UserIcon';
 import SearchIcon from '../../ui/Icons/SearchIcon';
-import HeartIcon from '../../ui/Icons/HeartIcon';
 import CartMenu from '@/src/features/cart/components/CartMenu/CartMenu';
 import { useState } from 'react';
 
@@ -31,9 +29,7 @@ export default function Header() {
                         <Navbar className={styles.navBar} onClose={onCloseMenu}/>
 
                         <div className={styles.iconWrapper}>
-                            <UserIcon className={styles.icon} />
                             <SearchIcon className={styles.icon} />
-                            <HeartIcon className={styles.icon} />
                             <CartMenu />
                         </div>
                     </div>
