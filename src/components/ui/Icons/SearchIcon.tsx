@@ -1,5 +1,5 @@
 interface IconProp {
-    className: string;
+    className?: string;
 }
 
 export default function SearchIcon({className}: IconProp) {

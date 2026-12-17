@@ -1,47 +1,29 @@
-'use client'
-import styles from './Header.module.css';
-import Logo from '../../ui/Logo/Logo';
-import Container from '../../ui/Container/Container';
-import Navbar from '../Navbar/Navbar';
+import styles from "./Header.module.css";
+import Logo from "../../ui/Logo/Logo";
+import Container from "../../ui/Container/Container";
+import CartMenu from "@/src/features/cart/components/CartMenu/CartMenu";
+import HeaderMenu from "./HeaderMenu/HeaderMenu";
+import NavbarSearch from "@/src/features/search/components/NavbarSearch/NavbarSearch";
+import { getProductsByCategory } from "@/src/features/products/api/getProducts";
+import { repeatProducts } from "@/src/features/products/utils/repeatProducts";
+import { PRODUCTS_TOTAL } from "@/src/features/products/constants/constants";
+export default async function Header() {
 
-import SearchIcon from '../../ui/Icons/SearchIcon';
-import CartMenu from '@/src/features/cart/components/CartMenu/CartMenu';
-import { useState } from 'react';
+  const products = await getProductsByCategory("furniture");
+  const allProducts = repeatProducts(products, PRODUCTS_TOTAL);
 
-export default function Header() {
+  return (
+    <header className={styles.header}>
+      <Container>
+        <div className={styles.headerContent}>
+          <Logo />
 
-    const [isOpen, setIsOpen] = useState<boolean>(false);
-
-    const onHandleClick = (): void => {
-        setIsOpen(prev => !prev);
-    }
-
-    const onCloseMenu = (): void => {
-        setIsOpen(false);
-    }
-    return (
-        <header className={`${styles.header} ${isOpen ? styles.active : ''}`}>
-            <Container>
-                <div className={styles.headerContent}>
-                    <Logo />
-
-                    <div className={`${styles.menuWrapper} ${isOpen ? styles.active : ''}`}>
-                        <Navbar className={styles.navBar} onClose={onCloseMenu}/>
-
-                        <div className={styles.iconWrapper}>
-                            <SearchIcon className={styles.icon} />
-                            <CartMenu />
-                        </div>
-                    </div>
-
-                    {/* Burger menu */}
-                    <button className={`${styles.burger} ${isOpen ? styles.active : ''}`} onClick={onHandleClick}>
-                        <span className={styles.bar}></span>
-                        <span className={styles.bar}></span>
-                        <span className={styles.bar}></span>
-                    </button>
-                </div>
-            </Container>
-        </header>
-    )
+          <HeaderMenu>
+            <NavbarSearch products={allProducts} />
+            <CartMenu />
+          </HeaderMenu>
+        </div>
+      </Container>
+    </header>
+  );
 }

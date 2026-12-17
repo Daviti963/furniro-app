@@ -1,5 +1,5 @@
 import { Product } from "../types/product";
-export function searchProducts(products: Product[], search: string): Product[] {
+export function searchProducts<T extends Product>(products: T[], search: string): T[] {
   const cleanSearch = search.trim().toLowerCase();
 
   if (!cleanSearch) return products;
