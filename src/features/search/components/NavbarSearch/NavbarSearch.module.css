@@ -1,0 +1,138 @@
+.navbarSearch {
+  position: relative;
+  display: flex;
+}
+
+.searchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  transition: all 0.2s;
+}
+
+.searchButton:hover {
+  opacity: 0.6;
+}
+
+/* panel */
+
+.panel {
+  position: absolute;
+  top: calc(100% + 20px);
+  right: 0;
+  z-index: 10;
+  width: 380px;
+  padding: 16px;
+  background-color: var(--color-white);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--color-gray-5);
+  border-radius: 10px;
+  background-color: var(--color-white);
+  color: var(--color-dark-black);
+  font-family: var(--font-main);
+  font-size: var(--fs-text-16);
+  outline: none;
+  transition: all 0.2s;
+}
+
+.input::placeholder {
+  color: var(--color-gray-5);
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+}
+
+.empty {
+  padding: 20px 0 8px;
+  color: var(--color-gray-5);
+  font-size: var(--fs-text-14);
+  text-align: center;
+}
+
+/* results: 4 პროდუქტი ჩანს (4 × 76px), დანარჩენი სქროლდება */
+
+.results {
+  max-height: 304px;
+  margin-top: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) var(--color-secondary);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 76px;
+  padding: 0 10px;
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.item:hover,
+.item:focus-visible {
+  background-color: var(--color-secondary);
+  outline: none;
+}
+
+.thumb {
+  flex-shrink: 0;
+  object-fit: contain;
+  background-color: var(--color-secondary);
+  border-radius: 8px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  color: var(--color-dark-black);
+  font-size: var(--fs-text-14);
+  font-weight: var(--fw-medium);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.price {
+  color: var(--color-primary);
+  font-size: var(--fs-text-13);
+  font-weight: var(--fw-medium);
+}
+
+/* Mobile: ფანჯარა header-ის ქვემოთ, მთელ სიგანეზე */
+
+@media screen and (max-width: 768px) {
+  .navbarSearch {
+    position: static;
+  }
+
+  .panel {
+    top: 100%;
+    left: 0;
+    width: 100%;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  }
+}
